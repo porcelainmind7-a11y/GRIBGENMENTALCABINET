@@ -4,7 +4,7 @@
 
 ## Ссылка на сайт
 
-Адрес GitHub Pages необходимо добавить после проверки публикации.
+https://porcelainmind7-a11y.github.io/GRIBGENMENTALCABINET/
 
 ## Скриншот
 
