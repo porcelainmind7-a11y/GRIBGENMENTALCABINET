@@ -1,0 +1,111 @@
+/* COMBE · Грибген. Собственные макеты 1440 / 820 / 390, CSS без JavaScript. */
+@font-face{font-family:Geologica;src:url("fonts/Geologica.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Memo;src:url("fonts/Memo.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--black:#140907;--lime:#dcff02;--cream:#fcf6f6;--blue:#234bd3;scroll-behavior:smooth}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:0;background:var(--black);color:var(--cream)}
+body{font-family:Geologica,Arial,sans-serif;overflow-x:hidden}
+p{margin:0}
+.viewport{container-type:inline-size;width:100%;margin:0 auto}
+.layout{display:none;position:relative;width:100%;overflow:hidden}
+.laptop{display:block}
+@media (max-width:1023px){.laptop{display:none}.tablet{display:block}}
+@media (max-width:600px){.tablet{display:none}.phone{display:block}}
+.scene{position:relative;width:100%;overflow:hidden;isolation:isolate}
+.art{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.backdrop .art{object-fit:cover}
+.footer-art{position:absolute;object-fit:contain;display:block}
+.control{cursor:pointer;display:block;color:inherit;text-decoration:none;touch-action:manipulation;z-index:5;transition:filter .2s,box-shadow .2s}
+.control:hover{filter:brightness(1.13)}
+.control:active{filter:brightness(.85)}
+.control:focus-visible,.layout:has(.toggle:focus-visible) .control:hover{outline:2px solid #fff;outline-offset:-3px}
+.toggle{position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%);overflow:hidden;pointer-events:none}
+.layout:has(> .toggle:focus-visible) .pause,.scan:has(>.toggle:focus-visible) [data-name="Снимок"],[data-name="Грибница"]:has(>.toggle:focus-visible) .show-plate{outline:2px solid white;outline-offset:-3px}
+.layout:has(> .toggle:checked) *{animation-play-state:paused!important}
+.layout:has(> .toggle:checked) .pause p{visibility:hidden}
+.layout:has(> .toggle:checked) .pause::after{content:"▶  Дышите";position:absolute;inset:0;display:grid;place-items:center;color:#140907;font:700 calc(19.584 * var(--u))/1.12 Geologica,sans-serif}
+.tablet:has(> .toggle:checked) .pause::after{font-size:calc(16 * var(--u))}
+.phone:has(> .toggle:checked) .pause::after{font-size:calc(10.5 * var(--u))}
+.scan-mask{height:var(--scan-area)!important;animation:scanReveal 7s linear infinite;clip-path:inset(0 0 100% 0);will-change:clip-path}
+.scan-beam{animation:scanBeam 7s linear infinite;z-index:2;will-change:transform}
+.scan-result{animation:scanResult 7s linear infinite;z-index:3}
+@keyframes scanReveal{0%,9%{clip-path:inset(0 0 100% 0)}64%,88%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes scanBeam{0%,9%{transform:translateY(0)}64%,88%{transform:translateY(var(--scan-area))}100%{transform:translateY(0)}}
+@keyframes scanResult{0%,60%,100%{opacity:0}67%,88%{opacity:1}95%{opacity:0}}
+.scan:has(>.toggle:checked) .scan-mask{animation:none;clip-path:inset(0)}
+.scan:has(>.toggle:checked) .scan-beam{animation:none;transform:translateY(var(--scan-area))}
+.scan:has(>.toggle:checked) .scan-result{animation:none;opacity:1!important}
+.scan:has(>.toggle:checked) [data-name="Снимок"] p{visibility:hidden}
+.scan:has(>.toggle:checked) [data-name="Снимок"]::after{content:"Повторить";position:absolute;inset:0;display:grid;place-items:center;font:700 calc(19.44 * var(--u))/1.12 Geologica;color:var(--black)}
+.tablet .scan:has(>.toggle:checked) [data-name="Снимок"]::after{font-size:calc(17 * var(--u))}
+.phone .scan:has(>.toggle:checked) [data-name="Снимок"]::after{font-size:calc(10.5 * var(--u))}
+.eye-open{animation:blinkOpen 5.2s steps(1,end) infinite}
+.eye-closed{animation:blinkClosed 5.2s steps(1,end) infinite}
+@keyframes blinkOpen{0%,86%,95%,100%{opacity:1}87%,94%{opacity:0}}
+@keyframes blinkClosed{0%,86%,95%,100%{opacity:0}87%,94%{opacity:1}}
+.eye-panel:hover .eye-open{animation:none;opacity:0!important}
+.eye-panel:hover .eye-closed{animation:none;opacity:1!important}
+/* Две бегущие строки: три одинаковых копии, без разрыва на стыке.
+   Наведение останавливает движение, каждое слово мерцает по буквам.
+   Касание / клик и клавиатура переключают независимую паузу. */
+.marquee{cursor:pointer;touch-action:pan-y}
+.marquee-track{cursor:pointer;animation:marquee 6s linear infinite;will-change:transform;width:max-content;max-width:none;user-select:none;-webkit-user-select:none}
+.marquee-content{display:block;white-space:pre;line-height:1;font:inherit}
+.marquee-copy{display:inline;white-space:pre}
+.marquee em,.marquee i{font-style:normal}
+.marquee em:hover i,.marquee em:active i{animation:ink .8s ease-in-out infinite alternate;animation-delay:calc(-.1s * var(--n))}
+@keyframes ink{to{color:#f31574;opacity:.38}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-33.3333333333%)}}
+.marquee:has(>.marquee-toggle:checked) .marquee-track,.marquee:active .marquee-track,.marquee:has(>.marquee-toggle:focus-visible) .marquee-track{animation-play-state:paused}
+.marquee:has(>.marquee-toggle:focus-visible){outline:2px solid #140907;outline-offset:-3px}
+@media (hover:hover) and (pointer:fine){.marquee:hover .marquee-track{animation-play-state:paused}}
+@media (hover:none){.marquee:has(>.marquee-toggle:checked) .marquee-track em:hover i{animation:ink .8s ease-in-out infinite alternate;animation-delay:calc(-.1s * var(--n))}}
+.sway{animation:sway 4.1s ease-in-out infinite;transform-origin:50% 78%}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.iris{animation:iris 26s linear infinite}
+@keyframes iris{to{transform:rotate(360deg)}}
+.breathing{animation:breathe 4s ease-in-out infinite}
+.hyphae{animation:breathe 4s ease-in-out infinite reverse;opacity:.85}
+@keyframes breathe{0%,100%{transform:scale(.97)}45%{transform:scale(1.045)}}
+.meter{animation:meter 2.64s ease-in-out infinite;animation-delay:var(--delay,0s)}
+@keyframes meter{0%,100%{opacity:.12}35%,65%{opacity:1}}
+.plate-spore,.plate-roots{transition:opacity .7s ease,transform .7s ease}
+.plate-roots{opacity:0;transform:scale(.85)}
+[data-name="Грибница"]:has(>.toggle:checked) .plate-roots{opacity:1;transform:scale(1)}
+[data-name="Грибница"]:has(>.toggle:checked) .plate-spore{opacity:0;transform:scale(1.06)}
+[data-name="Грибница"]:has(>.toggle:checked) .show-plate p{visibility:hidden}
+[data-name="Грибница"]:has(>.toggle:checked) .show-plate::after{content:"Скрыть грибницу";position:absolute;inset:0;display:grid;place-items:center;font:700 calc(20.16 * var(--u))/1.12 Geologica;color:var(--cream)}
+.tablet [data-name="Грибница"]:has(>.toggle:checked) .show-plate::after{font-size:calc(16 * var(--u))}
+.phone [data-name="Грибница"]:has(>.toggle:checked) .show-plate::after{font-size:calc(10.5 * var(--u))}
+.heartbeat{animation:heartbeat 1.65s ease infinite;transform-origin:center}
+@keyframes heartbeat{0%,100%,40%{transform:scale(1)}15%{transform:scale(1.07)}25%{transform:scale(.99)}}
+.spore-dot{opacity:0;border-radius:50%;background:#dcff02;animation:drift 4.2s linear infinite;animation-delay:var(--delay)}
+@keyframes drift{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:.8}100%{transform:translate(calc(20 * var(--u)),calc(95 * var(--u)));opacity:0}}
+/* Возвращены оригинальные анимации спор и роста гиф. */
+[data-name="Рост гиф"] .parent{animation:tiltcap 4s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes tiltcap{20%,90%{rotate:0deg}38%{rotate:-6deg}55%{rotate:4deg}}
+.releaseDot{animation:dustfall 3s ease-in infinite;animation-delay:var(--wait)}
+.releaseDot ellipse{fill:#eaff19;stroke:#f9ff9d;stroke-width:.35;filter:drop-shadow(0 0 1.5px #dcff02)}
+@keyframes dustfall{0%{opacity:0;translate:0 0}15%{opacity:1}72%{opacity:1}90%,100%{opacity:0;translate:var(--d) 57px}}
+.threads .thread{stroke-dasharray:1;animation:fibre 6s ease-in-out infinite;stroke:#76f7dd}
+@keyframes fibre{0%,12%,100%{stroke-dashoffset:1}60%,84%{stroke-dashoffset:0}}
+.threads .macro ellipse{fill:#eaff19;filter:drop-shadow(0 0 2px #dcff02)}
+.large-spore{animation:spore-turn 6s ease-in-out infinite;transform-origin:center}
+.large-spore.spore-2{animation-delay:-2s}
+.large-spore .art{filter:drop-shadow(0 0 calc(3 * var(--u)) #dcff0280) saturate(1.18) brightness(1.08)}
+@keyframes spore-turn{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(95deg) scale(.8);filter:hue-rotate(110deg) brightness(1.12)}}
+.spore-dot{background:#eaff19;box-shadow:0 0 calc(5 * var(--u)) #dcff02}
+.sun{animation:sun 6s ease-in-out infinite}
+@keyframes sun{0%,100%{transform:scale(1) rotate(-2deg)}45%{transform:scale(1.035) rotate(2deg)}}
+.meadow-mushroom{transform-origin:50% 86%;animation:grow 5.4s ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes grow{0%,100%{transform:scale(.9)}65%{transform:scale(1.04)}}
+.guest{animation:queue 5s ease-in-out infinite}
+.guest:nth-of-type(2n){animation-delay:1s}
+@keyframes queue{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-3 * var(--u)))}}
+.door:hover [data-name="В кабинет"]{background:#3458ef!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scan-mask{clip-path:inset(0 0 100% 0)}.scan:has(>.toggle:checked) .scan-mask{clip-path:inset(0)}}
+/* Солнце проговаривает реплики исходными кадрами рта. */
+.mouth{background:#dcff02;position:absolute;left:25%;top:52.7%;width:50%;height:13.6%;pointer-events:none}
+.mouth img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0;animation:speak 6s steps(1,end) infinite}
+@keyframes speak{0%{opacity:1}6.6667%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.mouth{display:none}}
