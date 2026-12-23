@@ -1,4 +1,4 @@
-/* COMBE · Грибген. Собственные макеты 1440 / 820 / 390, CSS без JavaScript. */
+/* COMBE · Грибген. Собственные макеты 1440 / 820 / 390 */
 @font-face {
   font-family:Geologica;
   src:url("fonts/Geologica.ttf") format("truetype");
@@ -1098,7 +1098,6 @@ a.control[data-name="На поляну"]:focus-visible,a.control[data-name="На
 @media(prefers-reduced-motion:reduce) { .mouth { animation:none; } }
 
 
-/* ИИ: ChatGPT добавил плавную волну заголовка. Запись №10 в README. */
 .dna-title {
   white-space:nowrap;
 }
